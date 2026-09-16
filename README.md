@@ -1,27 +1,37 @@
-# 🧠 Recall
+<div align="center">
+  <br />
+  <h1 align="center">Recall</h1>
+  <p align="center">
+    <b>Your thoughts, structured and searchable.</b><br />
+    A full-stack personal knowledge management application featuring GPU-accelerated semantic search and Firestore vector search.
+  </p>
 
-> Your thoughts, structured and searchable.
+  <p align="center">
+    <a href="https://recall-bay-mu.vercel.app/" target="_blank">
+      <img src="https://img.shields.io/badge/🚀_Live_Demo-Visit_App-FF0033?style=flat-square&logoColor=white" alt="Live Demo" />
+    </a>
+  </p>
 
-#### A full-stack personal knowledge management application featuring GPU-accelerated semantic search and Firestore vector search.
+  <div>
+    <a href="https://react.dev/"><img src="https://img.shields.io/badge/React-61DAFB?style=for-the-badge&logo=react&logoColor=black" alt="React" /></a>
+    <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript"><img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript" /></a>
+    <a href="https://zustand.docs.pmnd.rs/"><img src="https://img.shields.io/badge/Zustand-443E3E?style=for-the-badge&logo=react&logoColor=white" alt="Zustand" /></a>
+    <a href="https://tiptap.dev/"><img src="https://img.shields.io/badge/Tiptap-2563EB?style=for-the-badge&logo=tiptap&logoColor=white" alt="Tiptap" /></a>
+    <a href="https://firebase.google.com/"><img src="https://img.shields.io/badge/Firebase-1A73E8?style=for-the-badge&logo=firebase&logoColor=white" alt="Firebase" /></a>
+    <a href="https://fastapi.tiangolo.com/"><img src="https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI" /></a>
+    <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python_3.11+-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" /></a>
+    <a href="https://pytorch.org/"><img src="https://img.shields.io/badge/PyTorch-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white" alt="PyTorch" /></a>
+    <a href="https://developer.nvidia.com/cuda"><img src="https://img.shields.io/badge/CUDA_GPU-76B900?style=for-the-badge&logo=nvidia&logoColor=white" alt="CUDA" /></a>
+    <a href="https://www.sbert.net/"><img src="https://img.shields.io/badge/Sentence_Transformer-8E75C2?style=for-the-badge&logo=huggingface&logoColor=white" alt="Sentence Transformers" /></a>
+    <a href="https://firebase.google.com/docs/auth"><img src="https://img.shields.io/badge/Firebase_Auth-4285F4?style=for-the-badge&logo=firebase&logoColor=white" alt="Firebase Auth" /></a>
+    <a href="https://firebase.google.com/docs/firestore"><img src="https://img.shields.io/badge/Cloud_Firestore-0F9D58?style=for-the-badge&logo=firebase&logoColor=white" alt="Firestore" /></a>
+    <a href="https://firebase.google.com/docs/firestore/vector-search"><img src="https://img.shields.io/badge/Vector_Search-673AB7?style=for-the-badge&logo=firebase&logoColor=white" alt="Vector Search" /></a>
+  </div>
+</div>
 
+---
 
-[![React](https://img.shields.io/badge/React-blue?logo=react&logoColor=white)](https://react.dev/)
-[![JavaScript](https://img.shields.io/badge/JavaScript-ES6%2B-yellow?logo=javascript&logoColor=black)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
-[![Zustand](https://img.shields.io/badge/State-Zustand-443E3E?logo=react&logoColor=white)](https://zustand.docs.pmnd.rs/)
-[![Tiptap](https://img.shields.io/badge/Editor-Tiptap-black?logo=tiptap&logoColor=white)](https://tiptap.dev/)
-[![Firebase](https://img.shields.io/badge/Firebase-Services-FFCA28?logo=firebase&logoColor=black)](https://firebase.google.com/)
-
-[![FastAPI](https://img.shields.io/badge/API-FastAPI-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
-[![Python](https://img.shields.io/badge/Python-3.11+-3776AB?logo=python&logoColor=white)](https://www.python.org/)
-[![PyTorch](https://img.shields.io/badge/ML-PyTorch-EE4C2C?logo=pytorch&logoColor=white)](https://pytorch.org/)
-[![CUDA](https://img.shields.io/badge/GPU-CUDA-76B900?logo=nvidia&logoColor=white)](https://developer.nvidia.com/cuda)
-[![Sentence Transformers](https://img.shields.io/badge/Embeddings-all--MiniLM--L6--v2-FFCC00?logo=huggingface&logoColor=black)](https://www.sbert.net/)
-
-[![Firebase Auth](https://img.shields.io/badge/Auth-Firebase%20Authentication-FFCA28?logo=firebase&logoColor=black)](https://firebase.google.com/docs/auth)
-[![Firestore](https://img.shields.io/badge/Database-Cloud%20Firestore-FFCA28?logo=firebase&logoColor=black)](https://firebase.google.com/docs/firestore)
-[![Vector Search](https://img.shields.io/badge/Search-Firestore%20Vector%20Search-FFCA28?logo=firebase&logoColor=black)](https://firebase.google.com/docs/firestore/vector-search)
-
-## 📺 Screenshots
+## 🖼️ Screenshots
 
 | | | | |
 | :----: | :---: | :---: | :---: |
@@ -31,6 +41,8 @@
 | :---: | :---: |
 | ![Search Light](assets/search%20light.png) | ![Dashboard Dark](assets/dash%20dark.png) |
 | ![Viewer Dark](assets/viewer%20dark.png) | ![Editor Light](assets/editor%20light.png) |
+
+---
 
 ## 📋 Table of Contents
 - [🔍 Overview](#-overview)
@@ -50,11 +62,15 @@
 - [🔮 Future Improvements](#-future-improvements)
 - [📄 License](#-license)
 
+---
+
 ## 🔍 Overview
 
 **Recall** is a full-stack personal knowledge base optimized for storing, organizing, and deeply exploring personal notes. 
 
 Unlike traditional keyword-based matching, Recall translates the underlying context of your content using sentence embeddings and Firestore Vector Search to retrieve exact records based on their core **semantic meaning**.
+
+---
 
 ## ✨ Key Features
 
@@ -69,6 +85,8 @@ Unlike traditional keyword-based matching, Recall translates the underlying cont
 * **Isolated Sandbox:** Secure multi-user data isolation keeping user records distinct.
 * **GPU Pipeline:** Asynchronous embedding generation utilizing multiple processing workers.
 * **Traffic Throttling:** Smart backend embedding debounce and strict job deduplication.
+
+---
 
 ## 🛠️ Tech Stack
 
@@ -93,6 +111,8 @@ Unlike traditional keyword-based matching, Recall translates the underlying cont
 * **Identity Protocol:** Firebase Authentication
 * **NoSQL Catalog:** Cloud Firestore
 * **Search Engine:** Firestore Vector Search
+
+---
 
 ## 🏗️ Architecture Overview
 
@@ -125,6 +145,8 @@ Acts as the central Semantic Search & Embedding state synchronization worker.
 * **AI Pipeline:** Generates query embeddings via machine learning model.
 * **Vector Operations:** Executes vector searches and filters results.
 * **Sync Engine:** Handles background synchronisation of note embeddings.
+
+---
 
 ## 🔍 Semantic Search
 
@@ -177,6 +199,8 @@ Semantic search works by converting both notes and search queries into high-dime
 * **Distance Thresholds:** Employs Cosine-distance thresholding to ensure relevance.
 * **Concurrency Guard:** Manages multiple concurrent users through a thread-safe request queue.
 
+---
+
 ## 🧵 Sync Pipeline
 
 Embedding generation is performed asynchronously so that note updates do not block the frontend application.
@@ -221,6 +245,8 @@ The note content in database needs to be updated much quicker than embeddings ne
 * **Cooldown Period:** The backend therefore applies an additional cooldown before processing an embedding job.
 * **Job Deduplication:** If multiple updates arrive during this period, obsolete jobs are deduplicated.
 * **Efficiency First:** This deduplication ensures that embedding computation is primarily performed for the latest version of the note.
+
+---
 
 ## 📊 Data Model
 
@@ -282,6 +308,8 @@ The note content in database needs to be updated much quicker than embeddings ne
 * **Separation of Concerns:** Embedding documents intentionally do not contain the complete note content because the frontend does not need embedding data when retrieving notes.
 * **Shared Identifiers:** The note and corresponding embedding use the same document ID, eliminating the need for a redundant `noteId` field.
 
+---
+
 ## 🔒 Authentication & Security
 
 The frontend authenticates users using Firebase Authentication. Search requests send a Firebase ID token to the FastAPI backend.
@@ -313,6 +341,8 @@ The frontend authenticates users using Firebase Authentication. Search requests 
 * **Token-Derived Identity:** The backend does not trust a user-provided UID for tenant isolation.
 * **Cryptographic Verification:** The UID used for search filtering is obtained strictly from the verified Firebase token.
 
+---
+
 ## 🚀 Performance
 
 Local embedding throughput bench-marked against text records:
@@ -327,6 +357,8 @@ Local embedding throughput bench-marked against text records:
 | Vector batch mode streaming | ~770 notes/sec |
 
 > *Note: Metrics reflect local configurations and fluctuate based on text size and hardware constraints.*
+
+---
 
 ## 📋 Prerequisites
 
@@ -378,6 +410,8 @@ pip install -r requirements.txt
 python main.py
 ```
 
+---
+
 ## 📐 Architectural Design Decisions
 
 * **Why Firestore DB & Vector Index?**
@@ -424,6 +458,8 @@ python main.py
 - Improved search ranking
 - Additional note organization features
 - Redis queue for notes embedding sync
+
+---
 
 ## 📄 License
 
