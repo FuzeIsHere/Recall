@@ -71,7 +71,7 @@ const Dashboard = () => {
 		refresh();
 	}, [])
 
-	const debounce = useDebounce(500)
+	const debounce = useDebounce(800)
 	useEffect(() => {
 		const currentSearchId = ++searchId.current;
 		const c_search = search.trim();

@@ -169,7 +169,7 @@ export default function ComprehensiveEditor({ content = '', handleUpdate = null,
           (editor.getText().length > 120 ? "..." : "");
 
         handleUpdate?.({ content: editor.getJSON(), preview })
-      }, 500)
+      }, 1000)
     },
     immediatelyRender: false,
   })
