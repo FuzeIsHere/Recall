@@ -1,11 +1,9 @@
-import React, { useEffect, useState, useRef } from 'react'
+import React, { useEffect, useState, useRef, useCallback } from 'react'
 import { useUI } from '../hooks/useUI'
-import { useAuth } from '../hooks/useAuth'
 import { useNavigate } from 'react-router-dom'
 
 import useNotesStore from '../store/useNotesStore'
-import { semanticSearch } from '../services/search.service'
-import { getCategories } from '../services/category.service'
+import { searchNotesWithFallback } from '../services/search.service'
 
 import Navbar from '../components/ui/Navbar/Navbar'
 import { Sidebar } from '../components/ui/Sidebar/Sidebar'
@@ -25,26 +23,26 @@ const Dashboard = () => {
 	const addNote = useNotesStore(state => state.actions.addNote);
 
 	const [search, setSearch] = useState('');
-	const prevSearchRef = useRef(search)
+	const [searchMode, setSearchMode] = useState(null); // 'semantic' | 'lexical' | null
+	const [isWarming, setIsWarming] = useState(false);
+
 	const searchId = useRef(0);
+	const lastFilterRef = useRef(null);
 
 	const [displayNotes, setDisplayNotes] = useState([])
 	const [loading, setLoading] = useState(true)
-	
-	const [view, setView] = useState({id: "all", type: "system"})
+
+	const [view, setView] = useState({ id: "all", type: "system" })
 
 	const menuOptions =
 		view.id === 'trash'   ? ['restore', 'delete'] :
 		view.id === 'archive' ? ['unarchive', 'trash'] :
-							    ['edit', 'archive', 'trash'];
+		                        ['edit', 'archive', 'trash'];
 
 	const currentMenu = useMenu(menuOptions);
 
-	const updateDisplayNotes = async (searched = null) => {
-		let copy = [...notes]
-
-		if (searched) copy = searched
-		else copy = [...notes]
+	const updateDisplayNotes = useCallback((searched = null) => {
+		let copy = Array.isArray(searched) ? [...searched] : [...notes];
 
 		if (view.type === 'system') {
 			switch (view.id) {
@@ -52,10 +50,9 @@ const Dashboard = () => {
 				case 'archive': copy = copy.filter(x => x.archived && !x.deleted); break;
 				case 'trash': copy = copy.filter(x => x.deleted); break;
 			}
-		}
-		else {
+		} else {
 			copy = copy.filter(x => !x.archived && !x.deleted)
-			copy = copy.filter(x => x.categoryId === view.id).map(x => ({...x, categoryName: null}))
+			copy = copy.filter(x => x.categoryId === view.id).map(x => ({ ...x, categoryName: null }))
 		}
 
 		copy.sort((a, b) => {
@@ -65,58 +62,96 @@ const Dashboard = () => {
 
 		setDisplayNotes(copy)
 		setLoading(false)
-	}
+	}, [notes, view])
+
+	const runSearch = useCallback(async (searchFilter, reqId) => {
+		setLoading(true);
+		try {
+			const { notes: search_data, mode, warming } = await searchNotesWithFallback({
+				...searchFilter,
+				cachedNotes: notes,
+			});
+
+			if (reqId !== searchId.current) return;
+
+			setSearchMode(mode ?? 'lexical');
+			setIsWarming(Boolean(warming));
+			updateDisplayNotes(search_data);
+		} catch (err) {
+			if (reqId !== searchId.current) return;
+			console.log(err);
+			setSearchMode('lexical');
+			setIsWarming(true);
+			updateDisplayNotes([]);
+		} finally {
+			if (reqId === searchId.current) setLoading(false);
+		}
+	}, [notes, updateDisplayNotes])
 
 	useEffect(() => {
 		refresh();
-	}, [])
+	}, [refresh])
 
 	const debounce = useDebounce(500)
+
+	const displayCountRef = useRef(displayNotes.length);
+	displayCountRef.current = displayNotes.length;
+
 	useEffect(() => {
 		const currentSearchId = ++searchId.current;
 		const c_search = search.trim();
 
 		if (!c_search) {
+			lastFilterRef.current = null;
+			setSearchMode(null);
+			setIsWarming(false);
 			updateDisplayNotes();
 			return;
 		}
 
-		if(c_search === prevSearchRef.current.trim()) return;
-		prevSearchRef.current = c_search;
-
 		const searchFilter = {
 			query: c_search,
 			categoryId: view.type === 'system' ? null : view.id,
-			scope: ['archive', 'trash'].includes(view.id)
-				? view.id
-				: null,
+			scope: ['archive', 'trash'].includes(view.id) ? view.id : null,
 		};
 
-		const temp = async () => {
-			setLoading(true);
-			if (currentSearchId !== searchId.current) {setLoading(false); return}
-			try{
-				const search_data = await semanticSearch(searchFilter);
-				if (currentSearchId !== searchId.current) {setLoading(false); return}
-				setDisplayNotes(search_data);
-				prevSearchRef.current = c_search;
-				setLoading(false);
-			}catch(err){
-				console.log(err)
-			}
-		};
+		const serialized = JSON.stringify(searchFilter);
+		if (serialized === lastFilterRef.current && displayCountRef.current > 0) return;
+		lastFilterRef.current = serialized;
 
-		debounce(temp);
-
+		debounce(() => {
+			if (currentSearchId !== searchId.current) return;
+			runSearch(searchFilter, currentSearchId);
+		});
 	}, [notes, search, view]);
 
+	const handleClearSearch = () => {
+		searchId.current += 1;
+		lastFilterRef.current = null;
+		setSearch('');
+		setSearchMode(null);
+		setIsWarming(false);
+		updateDisplayNotes();
+	};
+
+	const handleRetrySemantic = () => {
+		const c_search = search.trim();
+		if (!c_search) return;
+
+		const currentSearchId = ++searchId.current;
+		const searchFilter = {
+			query: c_search,
+			categoryId: view.type === 'system' ? null : view.id,
+			scope: ['archive', 'trash'].includes(view.id) ? view.id : null,
+		};
+		runSearch(searchFilter, currentSearchId);
+	};
+
 	const handleCreateNote = async () => {
-		//console.log(typeof addNote, addNote)
 		const id = await addNote();
 		navigate(`/notes/${id}/edit`);
 	}
 
-	// Dynamic variable styles mapping dark and light variants natively
 	const isDark = theme === 'dark';
 	const pageBg = isDark ? '#121214' : '#fbfbfb';
 	const textClr = isDark ? '#a1a1aa' : '#71717a';
@@ -136,7 +171,15 @@ const Dashboard = () => {
 					setActive={setView}
 				/>
 				{!loading ? (
-					<NotesGrid notes={displayNotes} menu={currentMenu} />
+					<NotesGrid
+						notes={displayNotes}
+						menu={currentMenu}
+						searchQuery={search}
+						searchMode={searchMode}
+						isWarming={isWarming}
+						onClearSearch={handleClearSearch}
+						onRetrySemantic={handleRetrySemantic}
+					/>
 				) : (
 					<div style={{ display: 'flex', flexGrow: 1, alignItems: 'center', justifyContent: 'center', fontFamily: 'system-ui, sans-serif', color: textClr }}>
 						<Loading />
