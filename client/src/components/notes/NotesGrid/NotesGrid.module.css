@@ -1,67 +1,170 @@
 /* ==========================================================================
+   OUTER SHELL (PINS META BAR, SCROLLS GRID)
+   ========================================================================== */
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  max-height: 100%;
+  overflow: hidden;
+  box-sizing: border-box;
+  font-family: system-ui, -apple-system, sans-serif;
+  transition: background-color 0.2s ease;
+}
+.wrapper.desktop {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 100%;
+  padding: 0; /* keep horizontal padding on the inner children so it's not double-counted */
+}
+
+.wrapper.desktop > .metaBar,
+.wrapper.desktop > .gridContainer,
+.wrapper.desktop > .emptyStateContainer {
+  width: 100%;
+  max-width: 1400px;
+  min-width: 0;
+  box-sizing: border-box;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.wrapper.desktop > .metaBar {
+  padding: 20px 24px 0;
+}
+
+.wrapper.desktop > .gridContainer {
+  padding: 16px 24px 24px;
+}
+.wrapper.mobile .metaBar { padding: 12px 16px 0; }
+.wrapper.tablet .metaBar { padding: 16px 20px 0; }
+.wrapper.desktop .metaBar { padding: 20px 24px 0; }
+
+.metaBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+
+.metaLeft {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.countText {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.badge {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.warmingText {
+  font-size: 0.78rem;
+}
+
+.metaActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.actionBtn {
+  font-size: 0.78rem;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: transparent;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* ==========================================================================
    BASE GRID CONTAINER LAYOUT
    ========================================================================== */
 .gridContainer {
   display: grid;
-  width: 100%;
-  height: 100%;       
-  max-height: 100%;   
-  overflow-y: auto;   
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
   box-sizing: border-box;
-  align-content: start; /* Prevents cards from stretching vertically down the canvas */
-  font-family: system-ui, -apple-system, sans-serif;
-  
-  /* Smooth transition for theme swaps */
-  transition: background-color 0.2s ease;
+  align-content: start;
 }
 
-/* ==========================================================================
-   DEVICE SPECIFIC OVERRIDES & RESPONSIVE COMPACTNESS
-   ========================================================================== */
-.mobile {
+.mobile.gridContainer {
   grid-template-columns: 1fr;
   gap: 16px;
-  padding: 16px;
+  padding: 12px 16px 16px;
 }
 
-.tablet {
-  /* Dynamic alignment adapting if layout changes */
+.tablet.gridContainer {
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   gap: 20px;
-  padding: 20px;
+  padding: 14px 20px 20px;
 }
 
-.desktop {
-  /* Fluid auto-fill dynamically populates spaces beautifully */
+.desktop.gridContainer {
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
   gap: 24px;
-  max-width: 1400px; /* Extended boundary slightly to avoid excessive dead margin spaces */
-  margin: 0 auto;
-  padding: 24px;
+  padding: 16px 24px 24px;
 }
 
 /* ==========================================================================
    THEME STYLE MAPPINGS & SCROLLBAR DESIGN
    ========================================================================== */
 .light {
-  background-color: #fbfbfb; /* Softer, low-contrast canvas grey reduces eye fatigue */
+  background-color: #fbfbfb;
+  color: #3f3f46;
 }
 
-/* Modern thin browser scrollbars for Light Mode */
-.light::-webkit-scrollbar { width: 8px; }
-.light::-webkit-scrollbar-track { background: transparent; }
-.light::-webkit-scrollbar-thumb { background-color: #cbd5e1; border-radius: 20px; }
-.light::-webkit-scrollbar-thumb:hover { background-color: #c3c3c8; }
+.light .countText { color: #18181b; }
+.light .warmingText { color: #b45309; }
+.light .badgeSemantic { background: #dcfce7; color: #166534; }
+.light .badgeLexical { background: #fef3c7; color: #92400e; }
+.light .actionBtn {
+  color: #3f3f46;
+  border-color: #e4e4e7;
+}
+.light .actionBtn:hover { background: #f4f4f5; }
+
+.light .gridContainer::-webkit-scrollbar { width: 8px; }
+.light .gridContainer::-webkit-scrollbar-track { background: transparent; }
+.light .gridContainer::-webkit-scrollbar-thumb { background-color: #cbd5e1; border-radius: 20px; }
+.light .gridContainer::-webkit-scrollbar-thumb:hover { background-color: #c3c3c8; }
 
 .dark {
-  background-color: #121214; /* Deep neutral dark shade underlying the zinc components */
+  background-color: #121214;
+  color: #d4d4d8;
 }
 
-/* Modern thin browser scrollbars for Dark Mode */
-.dark::-webkit-scrollbar { width: 8px; }
-.dark::-webkit-scrollbar-track { background: transparent; }
-.dark::-webkit-scrollbar-thumb { background-color: #1f1f27; border-radius: 20px; }
-.dark::-webkit-scrollbar-thumb:hover { background-color: #26262c; }
+.dark .countText { color: #f4f4f5; }
+.dark .warmingText { color: #fbbf24; }
+.dark .badgeSemantic { background: rgba(22, 101, 52, 0.35); color: #86efac; }
+.dark .badgeLexical { background: rgba(146, 64, 14, 0.35); color: #fde68a; }
+.dark .actionBtn {
+  color: #e4e4e7;
+  border-color: #27272a;
+}
+.dark .actionBtn:hover { background: #1f1f27; }
+
+.dark .gridContainer::-webkit-scrollbar { width: 8px; }
+.dark .gridContainer::-webkit-scrollbar-track { background: transparent; }
+.dark .gridContainer::-webkit-scrollbar-thumb { background-color: #1f1f27; border-radius: 20px; }
+.dark .gridContainer::-webkit-scrollbar-thumb:hover { background-color: #26262c; }
 
 /* ==========================================================================
    EMPTY STATE LAYOUT UTILITIES
@@ -70,15 +173,16 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 100%;
-  height: 100%;
+  flex: 1;
   padding: 40px;
   box-sizing: border-box;
   text-align: center;
 }
+
 .emptyStateText {
   font-size: 0.95rem;
   font-weight: 500;
 }
+
 .light .emptyStateText { color: #71717a; }
 .dark .emptyStateText { color: #a1a1aa; }
