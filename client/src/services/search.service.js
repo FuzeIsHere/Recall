@@ -1,7 +1,9 @@
 import { auth } from "../config/firebase";
 import { getNote } from "./notes.service";
 
-const API_URL = import.meta.env.VITE_SEARCH_API_URL;
+const API_URL = import.meta.env.PROD
+  ? "/api"
+  : import.meta.env.VITE_SEARCH_API_URL;
 const DEFAULT_TIMEOUT_MS = 2500;
 
 export function extractTiptapText(node) {
