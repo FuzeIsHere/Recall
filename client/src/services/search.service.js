@@ -36,7 +36,7 @@ export function extractTiptapText(node) {
 
 function extractText(note) {
     const title = String(note?.title ?? "");
-    const body = extractTiptapText(note?.content) || preview;
+    const body = extractTiptapText(note?.content) || note.preview;
     return { title, plain: `${body}`.trim() };
 }
 
