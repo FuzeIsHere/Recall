@@ -3,6 +3,7 @@ import {
     addDoc,
     getDoc,
     getDocs,
+    writeBatch,
     updateDoc,
     deleteDoc,
     query,
@@ -43,9 +44,26 @@ export async function createNote(note = {}) {
         textLastUpdated: serverTimestamp(),
     };
 
-    const { id } = await addDoc(x, data);
+    // Generate document references
+    const noteDocRef = doc(x);
+    const noteEmbeddingDocRef = doc(db, "noteEmbeddings", noteDocRef.id);
 
-    return { id, data };
+    // Create both documents atomically
+    const batch = writeBatch(db);
+
+    batch.set(noteDocRef, data);
+
+    batch.set(noteEmbeddingDocRef, {
+        ownerId: data.ownerId,
+        categoryId: data.categoryId,
+        archived: false,
+        deleted: false,
+        textLastUpdated: data.textLastUpdated,
+    });
+
+    await batch.commit();
+
+    return { id: noteDocRef.id, data };
 }
 
 export async function getNotes() {
@@ -161,12 +179,19 @@ export async function toggleTrash(id, curr) {
 }
 
 export async function deleteNote(id) {
-
-    //noteEmbeddings
     const noteEmbeddingDocRef = doc(db, 'noteEmbeddings', id);
-    await deleteDoc(noteEmbeddingDocRef)
-
-    //notes
     const noteDocRef = doc(db, 'notes', id);
-    await deleteDoc(noteDocRef)
+
+    try {
+        //console.log("Deleting embedding...");
+        await deleteDoc(noteEmbeddingDocRef);
+        //console.log("Embedding deleted");
+
+        //console.log("Deleting note...");
+        await deleteDoc(noteDocRef);
+        //console.log("Note deleted");
+
+    } catch (error) {
+        console.error("Delete failed:", error);
+    }
 }
